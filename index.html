@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Skyworth 密码计算器</title>
+<style>
+body {font-family: Arial;background:#f2f2f2;}
+.box {width:420px;margin:100px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,0.1);}
+input {width:100%;padding:10px;margin:10px 0;border:1px solid #ccc;border-radius:6px;}
+button {width:100%;padding:12px;background:#1677ff;color:white;border:none;border-radius:6px;font-size:16px;}
+.result {margin-top:20px;padding:12px;background:#e6f4ea;border-radius:6px;}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Skyworth 密码计算器</h2>
+
+<label>MAC 地址</label>
+<input id="mac" placeholder="11:22:33:44:55:66">
+
+<label>Random (随机码)</label>
+<input id="random" placeholder="123456">
+
+<button onclick="calculate()">计算</button>
+
+<div class="result" id="result" style="display:none;"></div>
+</div>
+
+<script>
+function calculate(){
+    let mac = document.getElementById("mac").value.replace(/:/g,"");
+    let random = parseInt(document.getElementById("random").value);
+
+    if(mac.length < 6){
+        alert("MAC格式错误");
+        return;
+    }
+
+    let macPart = parseInt(mac.slice(-6),16);
+    let result = (macPart + random) % 1000000;
+
+    document.getElementById("result").style.display="block";
+    document.getElementById("result").innerHTML = "计算结果：" + result.toString().padStart(6,"0");
+}
+</script>
+
+</body>
+</html>
